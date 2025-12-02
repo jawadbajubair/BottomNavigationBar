@@ -1,63 +1,125 @@
 import 'package:flutter/material.dart';
-import 'Accountpage.dart';
-import 'Homepage.dart';
-import 'Searchpage.dart';
-import 'SettingsPage.dart';
-
+import 'bottombar/Indexpage.dart';
 
 void main() {
-  runApp(MyApp());
+  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
+  const MyApp({Key? key}) : super(key: key);
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: IndexPage(),
+      theme: ThemeData(
+        primarySwatch: Colors.red,
+        fontFamily: 'Amiri',
+        visualDensity: VisualDensity.adaptivePlatformDensity,
+      ),
+      builder: (context, child) {
+        return Directionality(
+          textDirection: TextDirection.rtl,
+          child: child!,
+        );
+      },
+      home: const FirstPage(),
     );
   }
 }
 
-class IndexPage extends StatefulWidget {
-  @override
-  _IndexPageState createState() => _IndexPageState();
-}
-
-class _IndexPageState extends State<IndexPage> {
-  int currentIndex = 0;
-
-  final pages = [
-    HomePage(),
-    SearchPage(),
-    SettingsPage(),
-    AccountPage(),
-  ];
+class FirstPage extends StatelessWidget {
+  const FirstPage({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: pages[currentIndex],
+      backgroundColor: Colors.blue,
 
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: currentIndex,
-        selectedItemColor: Colors.blueGrey[700],
-        unselectedItemColor: Colors.grey,
-        type: BottomNavigationBarType.fixed,
-        onTap: (index) {
-          setState(() {
-            currentIndex = index;
-          });
-        },
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: "الرئيسية"),
-          BottomNavigationBarItem(icon: Icon(Icons.search), label: "البحث"),
-          BottomNavigationBarItem(icon: Icon(Icons.settings), label: "الإعدادات"),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: "الحساب"),
-        ],
+      appBar: AppBar(
+        title: Text(
+          'القائمة الرئيسية',
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
+        backgroundColor: Colors.yellow,
+        centerTitle: true,
+        elevation: 0,
+      ),
+
+      body: Center(
+        child: SingleChildScrollView(
+          child: Container(
+            padding: EdgeInsets.all(25),
+            margin: EdgeInsets.symmetric(horizontal: 25, vertical: 20),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(20),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black12,
+                  blurRadius: 10,
+                  offset: Offset(0, 4),
+                ),
+              ],
+            ),
+
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                _buildNavigationButton(
+                  context,
+                  'دخول التطبيق للتصفح',
+                  Icons.input,
+                  Indexpage(),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }
 
-  static SearchPage() {}
+  Widget _buildNavigationButton(
+      BuildContext context, String title, IconData icon, Widget page) {
+    return InkWell(
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => page),
+        );
+      },
+      child: Container(
+        padding: EdgeInsets.symmetric(vertical: 18, horizontal: 20),
+        margin: EdgeInsets.only(bottom: 15),
+        decoration: BoxDecoration(
+          color: Colors.greenAccent,
+          borderRadius: BorderRadius.circular(15),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black12,
+              blurRadius: 6,
+              offset: Offset(0, 3),
+            ),
+          ],
+        ),
+
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(icon, color: Colors.white, size: 26),
+            SizedBox(width: 10),
+            Text(
+              title,
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 19,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }

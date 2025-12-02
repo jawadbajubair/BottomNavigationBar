@@ -54,7 +54,7 @@ class _HomePageState extends State<HomePage> {
                 },
                 child: Text("طباعة"),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.blueGrey[700],
+                  backgroundColor: Colors.orangeAccent,
                 ),
               ),
             ],
